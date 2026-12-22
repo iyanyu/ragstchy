@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ETO6 Legendary Gold Frame</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+}
+
+/* 卡牌 */
+.card {
+    width: 168px;
+    height: 125px;
+    position: relative;
+    overflow: visible;
+}
+
+/* 图片 */
+.art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    z-index: 0;
+}
+
+.art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 所有边框特效 SVG */
+.frame {
+    position: absolute;
+    inset: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* 第一层：鎏金固定线框 */
+.gold-frame {
+    fill: none;
+    stroke: url(#goldGradient);
+    stroke-width: 2;
+    stroke-linejoin: round;
+
+    filter: url(#goldGlow);
+}
+
+/* 第二层：跑马灯 */
+.marquee {
+    fill: none;
+    stroke: #fff6c0;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+
+    stroke-dasharray: 35 520;
+    stroke-dashoffset: 0;
+
+    filter: url(#marqueeGlow);
+
+    animation: marquee 3s linear infinite;
+}
+
+/* 跑马灯第二道细光 */
+.marquee2 {
+    fill: none;
+    stroke: #ffbd37;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+
+    stroke-dasharray: 12 543;
+
+    filter: url(#marqueeGlow);
+
+    animation: marquee 3s linear infinite;
+    animation-delay: -.5s;
+}
+
+/* 第三层：独立闪电 */
+.lightning-layer {
+    position: absolute;
+    inset: -9px;
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* 闪电电弧 */
+.bolt {
+    fill: none;
+    stroke: #ffcf51;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: url(#boltGlow);
+
+    stroke-dasharray: 18 180;
+    animation: boltFlow 1.8s linear infinite;
+}
+
+/* 白金色电弧 */
+.bolt-white {
+    fill: none;
+    stroke: #fff6c9;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: url(#boltGlow);
+
+    stroke-dasharray: 8 190;
+    animation: boltFlow 1.2s linear infinite;
+    animation-delay: -.4s;
+}
+
+/* 闪电闪烁 */
+.bolt-flicker {
+    animation: flicker 1.5s ease-in-out infinite alternate;
+}
+
+/* 边缘火花 */
+.spark {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff4ad;
+
+    box-shadow:
+        0 0 5px #fff3a0,
+        0 0 12px #ffba38;
+
+    z-index: 8;
+    pointer-events: none;
+
+    animation: blink 1.6s ease-in-out infinite;
+}
+
+.s1 { left: 15px; top: -5px; }
+.s2 { right: 15px; top: 25px; animation-delay: .5s; }
+.s3 { right: 25px; bottom: -5px; animation-delay: .9s; }
+.s4 { left: -4px; bottom: 30px; animation-delay: 1.2s; }
+
+/* 跑马灯逆时针 */
+@keyframes marquee {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: 555;
+    }
+}
+
+/* 闪电流动 */
+@keyframes boltFlow {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -200;
+    }
+}
+
+/* 电流闪烁 */
+@keyframes flicker {
+    0% { opacity: .25; }
+    30% { opacity: 1; }
+    60% { opacity: .45; }
+    100% { opacity: 1; }
+}
+
+/* 星火 */
+@keyframes blink {
+    0%,100% {
+        opacity: .2;
+        transform: scale(.6);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.7);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="art">
+        <img src="./薇恩.png" alt="薇恩">
+    </div>
+
+    <!-- 第三层：独立闪电 -->
+    <svg class="frame lightning-layer"
+         viewBox="0 0 186 143">
+
+        <defs>
+            <filter id="boltGlow"
+                x="-100%" y="-100%"
+                width="300%" height="300%">
+                <feGaussianBlur stdDeviation="2"
+                    result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+
+        <!-- 左侧闪电 -->
+        <path class="bolt bolt-flicker"
+            d="M 7 35 L 11 29 L 8 24 L 15 17 L 12 12"/>
+
+        <path class="bolt-white"
+            d="M 8 75 L 4 69 L 10 62 L 7 56"/>
+
+        <!-- 右侧闪电 -->
+        <path class="bolt bolt-flicker"
+            d="M 179 28 L 174 22 L 179 16 L 175 9"/>
+
+        <path class="bolt-white"
+            d="M 178 90 L 182 84 L 176 78 L 181 70"/>
+
+        <!-- 上方闪电 -->
+        <path class="bolt"
+            d="M 65 5 L 70 1 L 76 6 L 82 2"/>
+
+        <!-- 下方闪电 -->
+        <path class="bolt bolt-flicker"
+            d="M 105 137 L 110 141 L 116 135 L 122 139"/>
+
+    </svg>
+
+    <!-- 第一层 + 第二层：金框和跑马灯 -->
+    <svg class="frame"
+         viewBox="0 0 178 135">
+
+        <defs>
+
+            <linearGradient id="goldGradient"
+                x1="0%" y1="0%"
+                x2="100%" y2="100%">
+
+                <stop offset="0%" stop-color="#fff9c6"/>
+                <stop offset="30%" stop-color="#e5ad36"/>
+                <stop offset="55%" stop-color="#fff0a0"/>
+                <stop offset="80%" stop-color="#b87917"/>
+                <stop offset="100%" stop-color="#ffe18a"/>
+
+            </linearGradient>
+
+            <filter id="goldGlow">
+                <feGaussianBlur stdDeviation="1.5"
+                    result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+
+            <filter id="marqueeGlow">
+                <feGaussianBlur stdDeviation="2.5"
+                    result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+
+        </defs>
+
+        <!-- 固定矩形线框 -->
+        <rect class="gold-frame"
+            x="7" y="7"
+            width="164" height="121"
+            rx="3"
+            stroke-width="2"/>
+
+        <!-- 逆时针跑马灯 -->
+        <path class="marquee"
+            d="
+            M 7 7
+            L 7 128
+            L 171 128
+            L 171 7
+            Z
+            "/>
+
+        <!-- 第二道金色光带 -->
+        <path class="marquee2"
+            d="
+            M 7 7
+            L 7 128
+            L 171 128
+            L 171 7
+            Z
+            "/>
+
+    </svg>
+
+    <!-- 边框火花 -->
+    <div class="spark s1"></div>
+    <div class="spark s2"></div>
+    <div class="spark s3"></div>
+    <div class="spark s4"></div>
+
+</div>
+
+</body>
+</html>

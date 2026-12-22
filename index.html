@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETO6 - TFT Builder</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">ETO6<small>TEAM BUILDER</small></div>
+
+  <div class="toolbar">
+    <button class="btn" id="exportBtn" type="button">导出 JSON</button>
+    <button class="btn" id="exportNamesBtn" type="button">导出棋子名</button>
+    <button class="btn" id="importBtn" type="button">导入</button>
+
+    <!-- 布局调节放在保存阵容左边 -->
+    <button class="btn" id="tunerToggle" type="button">⚙ 布局调节</button>
+
+    <button class="btn primary" id="saveBtn" type="button">保存阵容</button>
+    <input type="file" id="jsonFile" accept=".json" hidden>
+  </div>
+</header>
+
+<!-- 布局调节面板 -->
+<div id="tunerPanel" class="tuner-panel" hidden>
+  <div class="tuner-title">
+    <strong>ETO6 布局调节</strong>
+    <button id="tunerClose" type="button">×</button>
+  </div>
+
+  <label>
+    <span>棋盘六边形大小</span>
+    <output id="hexSizeValue">80</output>
+    <input id="hexSize" type="range" min="38" max="120" value="80">
+  </label>
+
+  <label>
+    <span>羁绊 / 海克斯宽度</span>
+    <output id="sideWidthValue">160</output>
+    <input id="sideWidth" type="range" min="55" max="240" value="160">
+  </label>
+
+  <label>
+    <span>棋盘格子间距</span>
+    <output id="boardGapValue">7</output>
+    <input id="boardGap" type="range" min="1" max="16" value="7">
+  </label>
+
+  <label>
+    <span>Flex 格子大小</span>
+    <output id="flexSizeValue">72</output>
+    <input id="flexSize" type="range" min="35" max="100" value="72">
+  </label>
+
+  <button id="tunerReset" type="button" class="tuner-reset">
+    恢复默认布局
+  </button>
+</div>
+
+<main class="layout">
+
+  <!-- 左侧资源库 -->
+  <aside class="panel library-panel">
+
+    <div class="panel-title">
+      <div>
+        <h3>棋子库</h3>
+        <div class="sub">点击棋子直接上阵，也可以拖动到棋盘或 Flex</div>
+      </div>
+      <span id="champCount">0</span>
+    </div>
+
+    <div class="filter-row">
+      <select id="costFilter" aria-label="费用筛选">
+        <option value="all">全部费用</option>
+        <option value="1">1费</option>
+        <option value="2">2费</option>
+        <option value="3">3费</option>
+        <option value="4">4费</option>
+        <option value="5">5费</option>
+        <option value="7">7费</option>
+      </select>
+
+      <select id="originFilter" aria-label="种族筛选">
+        <option value="all">全部种族</option>
+      </select>
+
+      <select id="classFilter" aria-label="职业筛选">
+        <option value="all">全部职业</option>
+      </select>
+    </div>
+
+    <input id="champSearch" class="search" placeholder="搜索棋子">
+
+    <div id="championLibrary" class="library-grid">
+      <div class="empty">请先加载棋子资源</div>
+    </div>
+
+    <div class="equipment-title">
+      <div class="panel-title">
+        <div>
+          <h3>装备库</h3>
+          <div class="sub">拖动装备到棋盘棋子下方的装备格</div>
+        </div>
+        <span id="itemCount">0</span>
+      </div>
+    </div>
+
+    <select id="itemCategory" class="search">
+      <option value="全部">全部装备</option>
+      <option>普通装备</option>
+      <option>神器</option>
+      <option>纹章</option>
+      <option>特殊装备</option>
+      <option>专属装备</option>
+      <option>光明装备</option>
+    </select>
+
+    <input id="itemSearch" class="search" placeholder="搜索装备">
+
+    <div id="itemLibrary" class="library-grid">
+      <div class="empty">请先加载装备资源</div>
+    </div>
+
+    <div class="sub" style="margin-top:15px">
+      图片由 Python 自动扫描 assets 文件夹。新增或删除图片后，刷新网页即可更新资源。
+    </div>
+  </aside>
+
+  <!-- 中间棋盘 -->
+  <section class="workspace">
+
+    <section class="panel board-panel">
+      <div class="panel-title board-header-bar">
+        <div>
+          <h3>阵容棋盘</h3>
+          <div class="sub">拖动棋子换位，拖动装备到棋子下方的装备格</div>
+        </div>
+        <div class="board-header-actions">
+          <label class="lineup-name-wrap" for="lineupNameInput">
+            <span>阵容名称</span>
+            <input id="lineupNameInput" class="lineup-name-input" type="text" placeholder="必填，填写后才可导出">
+          </label>
+          <button class="btn" id="clearBtn" type="button">清空</button>
+        </div>
+      </div>
+
+      <div class="board-zone">
+        <!-- 左侧：实时羁绊详情 -->
+        <aside class="synergy-panel">
+          <div class="side-title">羁绊详情</div>
+          <div class="synergy-count" id="synergyCount">上阵 0 人</div>
+          <div class="synergy-test-list" id="synergyList">
+            <div class="side-hint">将棋子放入棋盘后<br>自动统计激活羁绊</div>
+          </div>
+        </aside>
+
+        <!-- 中间：棋盘 -->
+        <div id="board" class="board"></div>
+
+        <!-- 右侧：海克斯测试区 -->
+        <aside class="hex-panel">
+          <div class="side-title">海克斯选择</div>
+
+          <div class="hex-list">
+            <div class="hex-choice">
+              <span class="hex-test-icon">✦</span>
+              <span>测试海克斯 01</span>
+            </div>
+            <div class="hex-choice">
+              <span class="hex-test-icon">◆</span>
+              <span>测试海克斯 02</span>
+            </div>
+            <div class="hex-choice">
+              <span class="hex-test-icon">★</span>
+              <span>测试海克斯 03</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+   <section class="panel flex-panel">
+  <div class="panel-title">
+    <div>
+      <h3>Flex 区</h3>
+      <div class="sub">每组最多5格，最多4组，至少保留 Flex1；点击“替换上阵”可替换棋盘可变棋子</div>
+    </div>
+    <button class="btn" id="addFlex" type="button">＋ 新增 Flex</button>
+  </div>
+  <div id="flexGroups" class="flex-groups"></div>
+</section>
+    
+
+  </section>
+
+  <!-- 右侧已装备棋子 -->
+  <aside class="panel equipped-panel">
+
+    <div class="panel-title">
+      <div>
+        <h3>已装备棋子</h3>
+        <div class="sub">棋子图标 · 装备图标 · 定位</div>
+      </div>
+      <span id="equippedCount">0</span>
+    </div>
+
+    <div id="equippedList" class="equipped-list">
+      <div class="empty">给棋子装备物品后，这里会显示对应卡片</div>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot gold"></i>主C</span>
+      <span><i class="dot blue"></i>副C</span>
+      <span><i class="dot green"></i>主坦</span>
+    </div>
+
+    <div class="sub">
+      推荐神器和备选装备由你手动拖入，没有就留空。
+    </div>
+  </aside>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<!-- 按依赖顺序加载 -->
+<script src="js/traits.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

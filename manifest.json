@@ -1,0 +1,1255 @@
+{
+  "version": 1,
+  "champions": {
+    "1费": [
+      {
+        "id": "伊莉丝",
+        "name": "伊莉丝",
+        "image": "assets/1费/伊莉丝.png"
+      },
+      {
+        "id": "佐伊",
+        "name": "佐伊",
+        "image": "assets/1费/佐伊.png"
+      },
+      {
+        "id": "凯南",
+        "name": "凯南",
+        "image": "assets/1费/凯南.png"
+      },
+      {
+        "id": "凯隐",
+        "name": "凯隐",
+        "image": "assets/1费/凯隐.png"
+      },
+      {
+        "id": "卡特琳娜",
+        "name": "卡特琳娜",
+        "image": "assets/1费/卡特琳娜.png"
+      },
+      {
+        "id": "可酷伯",
+        "name": "可酷伯",
+        "image": "assets/1费/可酷伯.png"
+      },
+      {
+        "id": "吉格斯",
+        "name": "吉格斯",
+        "image": "assets/1费/吉格斯.png"
+      },
+      {
+        "id": "塔里克",
+        "name": "塔里克",
+        "image": "assets/1费/塔里克.png"
+      },
+      {
+        "id": "奥拉夫",
+        "name": "奥拉夫",
+        "image": "assets/1费/奥拉夫.png"
+      },
+      {
+        "id": "妮蔻",
+        "name": "妮蔻",
+        "image": "assets/1费/妮蔻.png"
+      },
+      {
+        "id": "瑟提",
+        "name": "瑟提",
+        "image": "assets/1费/瑟提.png"
+      },
+      {
+        "id": "纳尔",
+        "name": "纳尔",
+        "image": "assets/1费/纳尔.png"
+      },
+      {
+        "id": "芸阿娜",
+        "name": "芸阿娜",
+        "image": "assets/1费/芸阿娜.png"
+      },
+      {
+        "id": "莉莉娅",
+        "name": "莉莉娅",
+        "image": "assets/1费/莉莉娅.png"
+      },
+      {
+        "id": "韦鲁斯",
+        "name": "韦鲁斯",
+        "image": "assets/1费/韦鲁斯.png"
+      }
+    ],
+    "2费": [
+      {
+        "id": "伊泽瑞尔",
+        "name": "伊泽瑞尔",
+        "image": "assets/2费/伊泽瑞尔.png"
+      },
+      {
+        "id": "俄洛伊",
+        "name": "俄洛伊",
+        "image": "assets/2费/俄洛伊.png"
+      },
+      {
+        "id": "内瑟斯",
+        "name": "内瑟斯",
+        "image": "assets/2费/内瑟斯.png"
+      },
+      {
+        "id": "卡尔萨斯",
+        "name": "卡尔萨斯",
+        "image": "assets/2费/卡尔萨斯.png"
+      },
+      {
+        "id": "卡蜜尔",
+        "name": "卡蜜尔",
+        "image": "assets/2费/卡蜜尔.png"
+      },
+      {
+        "id": "卢锡安",
+        "name": "卢锡安",
+        "image": "assets/2费/卢锡安.png"
+      },
+      {
+        "id": "古拉加斯",
+        "name": "古拉加斯",
+        "image": "assets/2费/古拉加斯.png"
+      },
+      {
+        "id": "奇亚娜",
+        "name": "奇亚娜",
+        "image": "assets/2费/奇亚娜.png"
+      },
+      {
+        "id": "安妮",
+        "name": "安妮",
+        "image": "assets/2费/安妮.png"
+      },
+      {
+        "id": "崔丝塔娜",
+        "name": "崔丝塔娜",
+        "image": "assets/2费/崔丝塔娜.png"
+      },
+      {
+        "id": "拉克丝",
+        "name": "拉克丝",
+        "image": "assets/2费/拉克丝.png"
+      },
+      {
+        "id": "烈娜塔·戈拉斯克",
+        "name": "烈娜塔·戈拉斯克",
+        "image": "assets/2费/烈娜塔·戈拉斯克.png"
+      },
+      {
+        "id": "璐璐",
+        "name": "璐璐",
+        "image": "assets/2费/璐璐.png"
+      },
+      {
+        "id": "艾希",
+        "name": "艾希",
+        "image": "assets/2费/艾希.png"
+      },
+      {
+        "id": "莎弥拉",
+        "name": "莎弥拉",
+        "image": "assets/2费/莎弥拉.png"
+      },
+      {
+        "id": "萨勒芬妮",
+        "name": "萨勒芬妮",
+        "image": "assets/2费/萨勒芬妮.png"
+      },
+      {
+        "id": "贾克斯",
+        "name": "贾克斯",
+        "image": "assets/2费/贾克斯.png"
+      },
+      {
+        "id": "雷克顿",
+        "name": "雷克顿",
+        "image": "assets/2费/雷克顿.png"
+      }
+    ],
+    "3费": [
+      {
+        "id": "伊芙琳",
+        "name": "伊芙琳",
+        "image": "assets/3费/伊芙琳.png"
+      },
+      {
+        "id": "佛耶戈",
+        "name": "佛耶戈",
+        "image": "assets/3费/佛耶戈.png"
+      },
+      {
+        "id": "加里奥",
+        "name": "加里奥",
+        "image": "assets/3费/加里奥.png"
+      },
+      {
+        "id": "奎桑提",
+        "name": "奎桑提",
+        "image": "assets/3费/奎桑提.png"
+      },
+      {
+        "id": "巴德",
+        "name": "巴德",
+        "image": "assets/3费/巴德.png"
+      },
+      {
+        "id": "布隆",
+        "name": "布隆",
+        "image": "assets/3费/布隆.png"
+      },
+      {
+        "id": "德莱文",
+        "name": "德莱文",
+        "image": "assets/3费/德莱文.png"
+      },
+      {
+        "id": "提伯斯",
+        "name": "提伯斯",
+        "image": "assets/3费/提伯斯.png"
+      },
+      {
+        "id": "斯维因",
+        "name": "斯维因",
+        "image": "assets/3费/斯维因.png"
+      },
+      {
+        "id": "玛尔扎哈",
+        "name": "玛尔扎哈",
+        "image": "assets/3费/玛尔扎哈.png"
+      },
+      {
+        "id": "艾克",
+        "name": "艾克",
+        "image": "assets/3费/艾克.png"
+      },
+      {
+        "id": "贝蕾亚",
+        "name": "贝蕾亚",
+        "image": "assets/3费/贝蕾亚.png"
+      },
+      {
+        "id": "赛娜",
+        "name": "赛娜",
+        "image": "assets/3费/赛娜.png"
+      },
+      {
+        "id": "辛德拉",
+        "name": "辛德拉",
+        "image": "assets/3费/辛德拉.png"
+      },
+
+        {
+        "id": "卡莎",
+        "name": "卡莎",
+        "image": "assets/3费/卡莎.png"
+      },
+      
+      {
+        "id": "阿木木",
+        "name": "阿木木",
+        "image": "assets/3费/阿木木.png"
+      }
+      
+    ],
+    "4费": [
+      {
+        "id": "亚索",
+        "name": "亚索",
+        "image": "assets/4费/亚索.png"
+      },
+      {
+        "id": "凯尔",
+        "name": "凯尔",
+        "image": "assets/4费/凯尔.png"
+      },
+    
+      {
+        "id": "孙悟空",
+        "name": "孙悟空",
+        "image": "assets/4费/孙悟空.png"
+      },
+      {
+        "id": "希瓦娜",
+        "name": "希瓦娜",
+        "image": "assets/4费/希瓦娜.png"
+      },
+      {
+        "id": "悠米",
+        "name": "悠米",
+        "image": "assets/4费/悠米.png"
+      },
+      {
+        "id": "扎克",
+        "name": "扎克",
+        "image": "assets/4费/扎克.png"
+      },
+      {
+        "id": "拉露恩",
+        "name": "拉露恩",
+        "image": "assets/4费/拉露恩.png"
+      },
+      {
+        "id": "格雷福斯",
+        "name": "格雷福斯",
+        "image": "assets/4费/格雷福斯.png"
+      },
+      {
+        "id": "梅尔",
+        "name": "梅尔",
+        "image": "assets/4费/梅尔.png"
+      },
+      {
+        "id": "永恩",
+        "name": "永恩",
+        "image": "assets/4费/永恩.png"
+      },
+      {
+        "id": "洛克",
+        "name": "洛克",
+        "image": "assets/4费/洛克.png"
+      },
+      {
+        "id": "烬",
+        "name": "烬",
+        "image": "assets/4费/烬.png"
+      },
+      {
+        "id": "盖伦",
+        "name": "盖伦",
+        "image": "assets/4费/盖伦.png"
+      },
+      {
+        "id": "约里克",
+        "name": "约里克",
+        "image": "assets/4费/约里克.png"
+      },
+      {
+        "id": "蕾欧娜",
+        "name": "蕾欧娜",
+        "image": "assets/4费/蕾欧娜.png"
+      },
+      {
+        "id": "薇恩",
+        "name": "薇恩",
+        "image": "assets/4费/薇恩.png"
+      },
+      {
+        "id": "金克丝",
+        "name": "金克丝",
+        "image": "assets/4费/金克丝.png"
+      },
+      {
+        "id": "锤石",
+        "name": "锤石",
+        "image": "assets/4费/锤石.png"
+      },
+      {
+        "id": "阿利斯塔",
+        "name": "阿利斯塔",
+        "image": "assets/4费/阿利斯塔.png"
+      },
+      {
+        "id": "阿狸",
+        "name": "阿狸",
+        "image": "assets/4费/阿狸.png"
+      },
+      {
+        "id": "阿萝拉",
+        "name": "阿萝拉",
+        "image": "assets/4费/阿萝拉.png"
+      },
+      {
+        "id": "霞",
+        "name": "霞",
+        "image": "assets/4费/霞.png"
+      }
+    ],
+    "5费": [
+      {
+        "id": "努努和威朗普",
+        "name": "努努和威朗普",
+        "image": "assets/5费/努努和威朗普.png"
+      },
+      {
+        "id": "厄斐琉斯",
+        "name": "厄斐琉斯",
+        "image": "assets/5费/厄斐琉斯.png"
+      },
+      {
+        "id": "厄运小姐",
+        "name": "厄运小姐",
+        "image": "assets/5费/厄运小姐.png"
+      },
+      {
+        "id": "塔莉垭",
+        "name": "塔莉垭",
+        "image": "assets/5费/塔莉垭.png"
+      },
+      {
+        "id": "奈德丽",
+        "name": "奈德丽",
+        "image": "assets/5费/奈德丽.png"
+      },
+      {
+        "id": "崔斯特",
+        "name": "崔斯特",
+        "image": "assets/5费/崔斯特.png"
+      },
+      {
+        "id": "弗拉基米尔",
+        "name": "弗拉基米尔",
+        "image": "assets/5费/弗拉基米尔.png"
+      },
+      {
+        "id": "提莫",
+        "name": "提莫",
+        "image": "assets/5费/提莫.png"
+      },
+      {
+        "id": "李青",
+        "name": "李青",
+        "image": "assets/5费/李青.png"
+      },
+      {
+        "id": "格温",
+        "name": "格温",
+        "image": "assets/5费/格温.png"
+      },
+      {
+        "id": "泽丽",
+        "name": "泽丽",
+        "image": "assets/5费/泽丽.png"
+      },
+      {
+        "id": "派克",
+        "name": "派克",
+        "image": "assets/5费/派克.png"
+      },
+      {
+        "id": "芮尔",
+        "name": "芮尔",
+        "image": "assets/5费/芮尔.png"
+      },
+      {
+        "id": "莫德凯撒",
+        "name": "莫德凯撒",
+        "image": "assets/5费/莫德凯撒.png"
+      },
+      {
+        "id": "蒙多医生",
+        "name": "蒙多医生",
+        "image": "assets/5费/蒙多医生.png"
+      },
+      {
+        "id": "蔚",
+        "name": "蔚",
+        "image": "assets/5费/蔚.png"
+      },
+      {
+        "id": "迦娜",
+        "name": "迦娜",
+        "image": "assets/5费/迦娜.png"
+      },
+      {
+        "id": "阿卡丽(KDA)",
+        "name": "阿卡丽(KDA)",
+        "image": "assets/5费/阿卡丽(KDA).png"
+      },
+      {
+        "id": "阿卡丽(真实伤害)",
+        "name": "阿卡丽(真实伤害)",
+        "image": "assets/5费/阿卡丽(真实伤害).png"
+      }
+    ],
+    "7费": [
+      {
+        "id": "史密奇",
+        "name": "史密奇",
+        "image": "assets/7费/史密奇.png"
+      },
+      {
+        "id": "娑娜",
+        "name": "娑娜",
+        "image": "assets/7费/娑娜.png"
+      },
+      {
+        "id": "洛",
+        "name": "洛",
+        "image": "assets/7费/洛.png"
+      },
+      {
+        "id": "纳什男爵",
+        "name": "纳什男爵",
+        "image": "assets/7费/纳什男爵.png"
+      }
+    ]
+  },
+  "items": {
+    "普通装备": [
+      {
+        "id": "冕卫",
+        "name": "冕卫",
+        "image": "assets/普通装备/冕卫.png"
+      },
+      {
+        "id": "反曲之弓",
+        "name": "反曲之弓",
+        "image": "assets/普通装备/反曲之弓.png"
+      },
+      {
+        "id": "圣盾使的誓约",
+        "name": "圣盾使的誓约",
+        "image": "assets/普通装备/圣盾使的誓约.png"
+      },
+      {
+        "id": "坚定之心",
+        "name": "坚定之心",
+        "image": "assets/普通装备/坚定之心.png"
+      },
+      {
+        "id": "夜之锋刃",
+        "name": "夜之锋刃",
+        "image": "assets/普通装备/夜之锋刃.png"
+      },
+      {
+        "id": "大天使之杖",
+        "name": "大天使之杖",
+        "image": "assets/普通装备/大天使之杖.png"
+      },
+      {
+        "id": "女神之泪",
+        "name": "女神之泪",
+        "image": "assets/普通装备/女神之泪.png"
+      },
+      {
+        "id": "巨人捕手",
+        "name": "巨人捕手",
+        "image": "assets/普通装备/巨人捕手.png"
+      },
+      {
+        "id": "巨人腰带",
+        "name": "巨人腰带",
+        "image": "assets/普通装备/巨人腰带.png"
+      },
+      {
+        "id": "巨龙之爪",
+        "name": "巨龙之爪",
+        "image": "assets/普通装备/巨龙之爪.png"
+      },
+      {
+        "id": "强袭者的链枷",
+        "name": "强袭者的链枷",
+        "image": "assets/普通装备/强袭者的链枷.png"
+      },
+      {
+        "id": "拳套",
+        "name": "拳套",
+        "image": "assets/普通装备/拳套.png"
+      },
+      {
+        "id": "振奋盔甲",
+        "name": "振奋盔甲",
+        "image": "assets/普通装备/振奋盔甲.png"
+      },
+      {
+        "id": "斯特拉克的挑战护手_2",
+        "name": "斯特拉克的挑战护手_2",
+        "image": "assets/普通装备/斯特拉克的挑战护手_2.png"
+      },
+      {
+        "id": "无尽之刃",
+        "name": "无尽之刃",
+        "image": "assets/普通装备/无尽之刃.png"
+      },
+      {
+        "id": "无用大棒",
+        "name": "无用大棒",
+        "image": "assets/普通装备/无用大棒.png"
+      },
+      {
+        "id": "日炎斗篷",
+        "name": "日炎斗篷",
+        "image": "assets/普通装备/日炎斗篷.png"
+      },
+      {
+        "id": "暴风大剑",
+        "name": "暴风大剑",
+        "image": "assets/普通装备/暴风大剑.png"
+      },
+      {
+        "id": "最后的轻语",
+        "name": "最后的轻语",
+        "image": "assets/普通装备/最后的轻语.png"
+      },
+      {
+        "id": "朔极之矛",
+        "name": "朔极之矛",
+        "image": "assets/普通装备/朔极之矛.png"
+      },
+      {
+        "id": "棘刺背心",
+        "name": "棘刺背心",
+        "image": "assets/普通装备/棘刺背心.png"
+      },
+      {
+        "id": "正义之手",
+        "name": "正义之手",
+        "image": "assets/普通装备/正义之手.png"
+      },
+      {
+        "id": "水银",
+        "name": "水银",
+        "image": "assets/普通装备/水银.png"
+      },
+      {
+        "id": "汲取剑",
+        "name": "汲取剑",
+        "image": "assets/普通装备/汲取剑.png"
+      },
+      {
+        "id": "泰坦的坚决",
+        "name": "泰坦的坚决",
+        "image": "assets/普通装备/泰坦的坚决.png"
+      },
+      {
+        "id": "海克斯科技枪刃",
+        "name": "海克斯科技枪刃",
+        "image": "assets/普通装备/海克斯科技枪刃.png"
+      },
+      {
+        "id": "海妖之怒",
+        "name": "海妖之怒",
+        "image": "assets/普通装备/海妖之怒.png"
+      },
+      {
+        "id": "狂徒铠甲",
+        "name": "狂徒铠甲",
+        "image": "assets/普通装备/狂徒铠甲.png"
+      },
+      {
+        "id": "珠光护手",
+        "name": "珠光护手",
+        "image": "assets/普通装备/珠光护手.png"
+      },
+      {
+        "id": "班克斯的魔法帽",
+        "name": "班克斯的魔法帽",
+        "image": "assets/普通装备/班克斯的魔法帽.png"
+      },
+      {
+        "id": "石像鬼石板甲",
+        "name": "石像鬼石板甲",
+        "image": "assets/普通装备/石像鬼石板甲.png"
+      },
+      {
+        "id": "离子火花",
+        "name": "离子火花",
+        "image": "assets/普通装备/离子火花.png"
+      },
+      {
+        "id": "秘法手套",
+        "name": "秘法手套",
+        "image": "assets/普通装备/秘法手套.png"
+      },
+      {
+        "id": "红霸符",
+        "name": "红霸符",
+        "image": "assets/普通装备/红霸符.png"
+      },
+      {
+        "id": "纳什之牙",
+        "name": "纳什之牙",
+        "image": "assets/普通装备/纳什之牙.png"
+      },
+      {
+        "id": "莫雷洛秘典",
+        "name": "莫雷洛秘典",
+        "image": "assets/普通装备/莫雷洛秘典.png"
+      },
+      {
+        "id": "蓝霸符",
+        "name": "蓝霸符",
+        "image": "assets/普通装备/蓝霸符.png"
+      },
+      {
+        "id": "薄暮法袍",
+        "name": "薄暮法袍",
+        "image": "assets/普通装备/薄暮法袍.png"
+      },
+      {
+        "id": "虚空之杖",
+        "name": "虚空之杖",
+        "image": "assets/普通装备/虚空之杖.png"
+      },
+      {
+        "id": "负极斗篷",
+        "name": "负极斗篷",
+        "image": "assets/普通装备/负极斗篷.png"
+      },
+      {
+        "id": "适应性头盔",
+        "name": "适应性头盔",
+        "image": "assets/普通装备/适应性头盔.png"
+      },
+      {
+        "id": "金铲铲",
+        "name": "金铲铲",
+        "image": "assets/普通装备/金铲铲.png"
+      },
+      {
+        "id": "金铲铲冠冕",
+        "name": "金铲铲冠冕",
+        "image": "assets/普通装备/金铲铲冠冕.png"
+      },
+      {
+        "id": "金锅铲冠冕",
+        "name": "金锅铲冠冕",
+        "image": "assets/普通装备/金锅铲冠冕.png"
+      },
+      {
+        "id": "金锅锅",
+        "name": "金锅锅",
+        "image": "assets/普通装备/金锅锅.png"
+      },
+      {
+        "id": "金锅锅冠冕",
+        "name": "金锅锅冠冕",
+        "image": "assets/普通装备/金锅锅冠冕.png"
+      },
+      {
+        "id": "锁子甲",
+        "name": "锁子甲",
+        "image": "assets/普通装备/锁子甲.png"
+      },
+      {
+        "id": "锐利之刃",
+        "name": "锐利之刃",
+        "image": "assets/普通装备/锐利之刃.png"
+      },
+      {
+        "id": "鬼索的狂暴之刃",
+        "name": "鬼索的狂暴之刃",
+        "image": "assets/普通装备/鬼索的狂暴之刃.png"
+      }
+    ],
+    "光明装备": [
+      {
+        "id": "光明版冕卫",
+        "name": "光明版冕卫",
+        "image": "assets/光明装备/光明版冕卫.png"
+      },
+      {
+        "id": "光明版圣盾使的誓约",
+        "name": "光明版圣盾使的誓约",
+        "image": "assets/光明装备/光明版圣盾使的誓约.png"
+      },
+      {
+        "id": "光明版坚定之心",
+        "name": "光明版坚定之心",
+        "image": "assets/光明装备/光明版坚定之心.png"
+      },
+      {
+        "id": "光明版夜之锋刃",
+        "name": "光明版夜之锋刃",
+        "image": "assets/光明装备/光明版夜之锋刃.png"
+      },
+      {
+        "id": "光明版大天使之杖",
+        "name": "光明版大天使之杖",
+        "image": "assets/光明装备/光明版大天使之杖.png"
+      },
+      {
+        "id": "光明版巨人捕手",
+        "name": "光明版巨人捕手",
+        "image": "assets/光明装备/光明版巨人捕手.png"
+      },
+      {
+        "id": "光明版巨龙之爪",
+        "name": "光明版巨龙之爪",
+        "image": "assets/光明装备/光明版巨龙之爪.png"
+      },
+      {
+        "id": "光明版强袭者的链枷",
+        "name": "光明版强袭者的链枷",
+        "image": "assets/光明装备/光明版强袭者的链枷.png"
+      },
+      {
+        "id": "光明版振奋盔甲",
+        "name": "光明版振奋盔甲",
+        "image": "assets/光明装备/光明版振奋盔甲.png"
+      },
+      {
+        "id": "光明版斯特拉克的挑战护手",
+        "name": "光明版斯特拉克的挑战护手",
+        "image": "assets/光明装备/光明版斯特拉克的挑战护手.png"
+      },
+      {
+        "id": "光明版无尽之刃",
+        "name": "光明版无尽之刃",
+        "image": "assets/光明装备/光明版无尽之刃.png"
+      },
+      {
+        "id": "光明版日炎斗篷",
+        "name": "光明版日炎斗篷",
+        "image": "assets/光明装备/光明版日炎斗篷.png"
+      },
+      {
+        "id": "光明版最后的轻语",
+        "name": "光明版最后的轻语",
+        "image": "assets/光明装备/光明版最后的轻语.png"
+      },
+      {
+        "id": "光明版朔极之矛",
+        "name": "光明版朔极之矛",
+        "image": "assets/光明装备/光明版朔极之矛.png"
+      },
+      {
+        "id": "光明版棘刺背心",
+        "name": "光明版棘刺背心",
+        "image": "assets/光明装备/光明版棘刺背心.png"
+      },
+      {
+        "id": "光明版正义之手",
+        "name": "光明版正义之手",
+        "image": "assets/光明装备/光明版正义之手.png"
+      },
+      {
+        "id": "光明版水银",
+        "name": "光明版水银",
+        "image": "assets/光明装备/光明版水银.png"
+      },
+      {
+        "id": "光明版汲取剑",
+        "name": "光明版汲取剑",
+        "image": "assets/光明装备/光明版汲取剑.png"
+      },
+      {
+        "id": "光明版泰坦的坚决",
+        "name": "光明版泰坦的坚决",
+        "image": "assets/光明装备/光明版泰坦的坚决.png"
+      },
+      {
+        "id": "光明版海克斯科技枪刃",
+        "name": "光明版海克斯科技枪刃",
+        "image": "assets/光明装备/光明版海克斯科技枪刃.png"
+      },
+      {
+        "id": "光明版海妖之怒",
+        "name": "光明版海妖之怒",
+        "image": "assets/光明装备/光明版海妖之怒.png"
+      },
+      {
+        "id": "光明版狂徒铠甲",
+        "name": "光明版狂徒铠甲",
+        "image": "assets/光明装备/光明版狂徒铠甲.png"
+      },
+      {
+        "id": "光明版珠光护手",
+        "name": "光明版珠光护手",
+        "image": "assets/光明装备/光明版珠光护手.png"
+      },
+      {
+        "id": "光明版班克斯的魔法帽",
+        "name": "光明版班克斯的魔法帽",
+        "image": "assets/光明装备/光明版班克斯的魔法帽.png"
+      },
+      {
+        "id": "光明版石像鬼石板甲",
+        "name": "光明版石像鬼石板甲",
+        "image": "assets/光明装备/光明版石像鬼石板甲.png"
+      },
+      {
+        "id": "光明版离子火花",
+        "name": "光明版离子火花",
+        "image": "assets/光明装备/光明版离子火花.png"
+      },
+      {
+        "id": "光明版秘法手套",
+        "name": "光明版秘法手套",
+        "image": "assets/光明装备/光明版秘法手套.png"
+      },
+      {
+        "id": "光明版红霸符",
+        "name": "光明版红霸符",
+        "image": "assets/光明装备/光明版红霸符.png"
+      },
+      {
+        "id": "光明版纳什之牙",
+        "name": "光明版纳什之牙",
+        "image": "assets/光明装备/光明版纳什之牙.png"
+      },
+      {
+        "id": "光明版莫雷洛秘典",
+        "name": "光明版莫雷洛秘典",
+        "image": "assets/光明装备/光明版莫雷洛秘典.png"
+      },
+      {
+        "id": "光明版蓝霸符",
+        "name": "光明版蓝霸符",
+        "image": "assets/光明装备/光明版蓝霸符.png"
+      },
+      {
+        "id": "光明版薄暮法袍",
+        "name": "光明版薄暮法袍",
+        "image": "assets/光明装备/光明版薄暮法袍.png"
+      },
+      {
+        "id": "光明版虚空之杖",
+        "name": "光明版虚空之杖",
+        "image": "assets/光明装备/光明版虚空之杖.png"
+      },
+      {
+        "id": "光明版适应性头盔",
+        "name": "光明版适应性头盔",
+        "image": "assets/光明装备/光明版适应性头盔.png"
+      },
+      {
+        "id": "光明版锐利之刃",
+        "name": "光明版锐利之刃",
+        "image": "assets/光明装备/光明版锐利之刃.png"
+      },
+      {
+        "id": "光明版鬼索的狂暴之刃",
+        "name": "光明版鬼索的狂暴之刃",
+        "image": "assets/光明装备/光明版鬼索的狂暴之刃.png"
+      }
+    ],
+    "神器": [
+      {
+        "id": "三相之力",
+        "name": "三相之力",
+        "image": "assets/神器/三相之力.png"
+      },
+      {
+        "id": "中亚悖论",
+        "name": "中亚悖论",
+        "image": "assets/神器/中亚悖论.png"
+      },
+      {
+        "id": "光盾徽章",
+        "name": "光盾徽章",
+        "image": "assets/神器/光盾徽章.png"
+      },
+      {
+        "id": "卢登的激荡",
+        "name": "卢登的激荡",
+        "image": "assets/神器/卢登的激荡.png"
+      },
+      {
+        "id": "大亨之铠",
+        "name": "大亨之铠",
+        "image": "assets/神器/大亨之铠.png"
+      },
+      {
+        "id": "密银黎明",
+        "name": "密银黎明",
+        "image": "assets/神器/密银黎明.png"
+      },
+      {
+        "id": "巨型九头蛇",
+        "name": "巨型九头蛇",
+        "image": "assets/神器/巨型九头蛇.png"
+      },
+      {
+        "id": "巫妖之祸",
+        "name": "巫妖之祸",
+        "image": "assets/神器/巫妖之祸.png"
+      },
+      {
+        "id": "帽子饮品",
+        "name": "帽子饮品",
+        "image": "assets/神器/帽子饮品.png"
+      },
+      {
+        "id": "恶火小斧",
+        "name": "恶火小斧",
+        "image": "assets/神器/恶火小斧.png"
+      },
+      {
+        "id": "投机者之刃",
+        "name": "投机者之刃",
+        "image": "assets/神器/投机者之刃.png"
+      },
+      {
+        "id": "探索者的护臂",
+        "name": "探索者的护臂",
+        "image": "assets/神器/探索者的护臂.png"
+      },
+      {
+        "id": "斯塔提克电刃",
+        "name": "斯塔提克电刃",
+        "image": "assets/神器/斯塔提克电刃.png"
+      },
+      {
+        "id": "智慧末刃",
+        "name": "智慧末刃",
+        "image": "assets/神器/智慧末刃.png"
+      },
+      {
+        "id": "枯萎珠宝",
+        "name": "枯萎珠宝",
+        "image": "assets/神器/枯萎珠宝.png"
+      },
+      {
+        "id": "死亡之蔑",
+        "name": "死亡之蔑",
+        "image": "assets/神器/死亡之蔑.png"
+      },
+      {
+        "id": "永恒契约",
+        "name": "永恒契约",
+        "image": "assets/神器/永恒契约.png"
+      },
+      {
+        "id": "疾射火炮",
+        "name": "疾射火炮",
+        "image": "assets/神器/疾射火炮.png"
+      },
+      {
+        "id": "碎舰者",
+        "name": "碎舰者",
+        "image": "assets/神器/碎舰者.png"
+      },
+      {
+        "id": "禁忌雕像",
+        "name": "禁忌雕像",
+        "image": "assets/神器/禁忌雕像.png"
+      },
+      {
+        "id": "纳沃利烁刃",
+        "name": "纳沃利烁刃",
+        "image": "assets/神器/纳沃利烁刃.png"
+      },
+      {
+        "id": "虚空护手",
+        "name": "虚空护手",
+        "image": "assets/神器/虚空护手.png"
+      },
+      {
+        "id": "视界专注",
+        "name": "视界专注",
+        "image": "assets/神器/视界专注.png"
+      },
+      {
+        "id": "连指手套",
+        "name": "连指手套",
+        "image": "assets/神器/连指手套.png"
+      },
+      {
+        "id": "金币收集者",
+        "name": "金币收集者",
+        "image": "assets/神器/金币收集者.png"
+      },
+      {
+        "id": "顽强不屈",
+        "name": "顽强不屈",
+        "image": "assets/神器/顽强不屈.png"
+      },
+      {
+        "id": "飞升护符 (2)",
+        "name": "飞升护符 (2)",
+        "image": "assets/神器/飞升护符 (2).png"
+      },
+      {
+        "id": "魔蕴",
+        "name": "魔蕴",
+        "image": "assets/神器/魔蕴.png"
+      },
+      {
+        "id": "鱼骨头",
+        "name": "鱼骨头",
+        "image": "assets/神器/鱼骨头.png"
+      },
+      {
+        "id": "黄昏圣盾",
+        "name": "黄昏圣盾",
+        "image": "assets/神器/黄昏圣盾.png"
+      },
+      {
+        "id": "黎明圣盾",
+        "name": "黎明圣盾",
+        "image": "assets/神器/黎明圣盾.png"
+      },
+      {
+        "id": "黎明核心",
+        "name": "黎明核心",
+        "image": "assets/神器/黎明核心.png"
+      }
+    ],
+    "纹章": [
+      {
+        "id": "KDA纹章",
+        "name": "KDA纹章",
+        "image": "assets/纹章/KDA纹章.png"
+      },
+      {
+        "id": "主唱纹章",
+        "name": "主唱纹章",
+        "image": "assets/纹章/主唱纹章.png"
+      },
+      {
+        "id": "主宰纹章",
+        "name": "主宰纹章",
+        "image": "assets/纹章/主宰纹章.png"
+      },
+      {
+        "id": "五杀乐队纹章",
+        "name": "五杀乐队纹章",
+        "image": "assets/纹章/五杀乐队纹章.png"
+      },
+      {
+        "id": "古典乐纹章",
+        "name": "古典乐纹章",
+        "image": "assets/纹章/古典乐纹章.png"
+      },
+      {
+        "id": "大触打击乐纹章",
+        "name": "大触打击乐纹章",
+        "image": "assets/纹章/大触打击乐纹章.png"
+      },
+      {
+        "id": "天才纹章",
+        "name": "天才纹章",
+        "image": "assets/纹章/天才纹章.png"
+      },
+      {
+        "id": "心之钢纹章",
+        "name": "心之钢纹章",
+        "image": "assets/纹章/心之钢纹章.png"
+      },
+      {
+        "id": "护卫纹章",
+        "name": "护卫纹章",
+        "image": "assets/纹章/护卫纹章.png"
+      },
+      {
+        "id": "摇滚恶魔纹章",
+        "name": "摇滚恶魔纹章",
+        "image": "assets/纹章/摇滚恶魔纹章.png"
+      },
+      {
+        "id": "法师纹章",
+        "name": "法师纹章",
+        "image": "assets/纹章/法师纹章.png"
+      },
+      {
+        "id": "海之歌纹章",
+        "name": "海之歌纹章",
+        "image": "assets/纹章/海之歌纹章.png"
+      },
+      {
+        "id": "爵士乐纹章",
+        "name": "爵士乐纹章",
+        "image": "assets/纹章/爵士乐纹章.png"
+      },
+      {
+        "id": "真实伤害纹章",
+        "name": "真实伤害纹章",
+        "image": "assets/纹章/真实伤害纹章.png"
+      },
+      {
+        "id": "离子火花纹章",
+        "name": "离子火花纹章",
+        "image": "assets/纹章/离子火花纹章.png"
+      },
+      {
+        "id": "经纪人纹章",
+        "name": "经纪人纹章",
+        "image": "assets/纹章/经纪人纹章.png"
+      },
+      {
+        "id": "编舞师纹章",
+        "name": "编舞师纹章",
+        "image": "assets/纹章/编舞师纹章.png"
+      },
+      {
+        "id": "舞者纹章",
+        "name": "舞者纹章",
+        "image": "assets/纹章/舞者纹章.png"
+      },
+      {
+        "id": "迅捷鼓手纹章",
+        "name": "迅捷鼓手纹章",
+        "image": "assets/纹章/迅捷鼓手纹章.png"
+      },
+      {
+        "id": "非主流纹章",
+        "name": "非主流纹章",
+        "image": "assets/纹章/非主流纹章.png"
+      },
+      {
+        "id": "音乐制作人纹章",
+        "name": "音乐制作人纹章",
+        "image": "assets/纹章/音乐制作人纹章.png"
+      }
+    ],
+    "特殊装备": [
+      {
+        "id": "兰顿之兆",
+        "name": "兰顿之兆",
+        "image": "assets/特殊装备/兰顿之兆.png"
+      },
+      {
+        "id": "兹若特传送门",
+        "name": "兹若特传送门",
+        "image": "assets/特殊装备/兹若特传送门.png"
+      },
+      {
+        "id": "基克的先驱",
+        "name": "基克的先驱",
+        "image": "assets/特殊装备/基克的先驱.png"
+      },
+      {
+        "id": "幸运装备宝箱",
+        "name": "幸运装备宝箱",
+        "image": "assets/特殊装备/幸运装备宝箱.png"
+      },
+      {
+        "id": "能量圣杯",
+        "name": "能量圣杯",
+        "image": "assets/特殊装备/能量圣杯.png"
+      }
+    ],
+    "专属装备": [
+      {
+        "id": "天祈绘卷",
+        "name": "天祈绘卷",
+        "image": "assets/专属装备/天祈绘卷.png"
+      },
+      {
+        "id": "小型安可应援",
+        "name": "小型安可应援",
+        "image": "assets/专属装备/小型安可应援.png"
+      },
+      {
+        "id": "巴德的旅行者号角",
+        "name": "巴德的旅行者号角",
+        "image": "assets/专属装备/巴德的旅行者号角.png"
+      },
+      {
+        "id": "异兽绘卷",
+        "name": "异兽绘卷",
+        "image": "assets/专属装备/异兽绘卷.png"
+      },
+      {
+        "id": "本名选择器",
+        "name": "本名选择器",
+        "image": "assets/专属装备/本名选择器.png"
+      },
+      {
+        "id": "本命选择器#1",
+        "name": "本命选择器#1",
+        "image": "assets/专属装备/本命选择器#1.png"
+      },
+      {
+        "id": "本命选择器#2",
+        "name": "本命选择器#2",
+        "image": "assets/专属装备/本命选择器#2.png"
+      }
+    ]
+  }
+}

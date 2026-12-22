@@ -1,0 +1,1135 @@
+/* ===== ETO6 components.css : 卡片 / 库 / 羁绊 / Toast / 调节器 ===== */
+
+/* 右侧已装备区域 */
+.equipped-panel {
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+}
+
+.equipped-list {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  max-height:none;
+  overflow:visible;
+}
+
+.champ-card {
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px;
+  min-width:0;
+}
+
+.champ-card.role-main { border-color:var(--gold); }
+.champ-card.role-sub { border-color:var(--blue); }
+.champ-card.role-tank { border-color:var(--green); }
+
+.card-top {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+
+.champ-icon {
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  object-fit:cover;
+  border-radius:7px;
+}
+
+.champ-info {
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+}
+
+.champ-name-wrap {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  overflow:hidden;
+}
+
+.champ-name {
+  overflow:hidden;
+  white-space:nowrap;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.name-marquee {
+  display:inline-flex;
+  width:max-content;
+  white-space:nowrap;
+}
+
+.name-marquee.moving {
+  animation:name-marquee-scroll 7s linear infinite;
+}
+
+.name-marquee span {
+  padding-right:24px;
+}
+
+@keyframes name-marquee-scroll {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+.role-text {
+  font-size:10px;
+  margin-top:4px;
+}
+
+.role-main .role-text { color:var(--gold); }
+.role-sub .role-text { color:var(--blue); }
+.role-tank .role-text { color:var(--green); }
+
+.role-badge {
+  display:inline-grid;
+  place-items:center;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  font-size:10px;
+  font-weight:bold;
+  color:#111;
+  margin-left:5px;
+}
+
+.role-icon {
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+  object-fit:contain;
+}
+
+.role-main .role-badge { background:var(--gold); }
+.role-sub .role-badge { background:var(--blue); }
+.role-tank .role-badge { background:var(--green); }
+
+.best-items {
+  display:flex;
+  gap:4px;
+}
+
+.item-icon {
+  width:27px;
+  height:27px;
+  border:1px solid #46546b;
+  border-radius:5px;
+  object-fit:cover;
+  cursor:grab;
+}
+
+.role-buttons {
+  display:flex;
+  gap:4px;
+  margin-top:9px;
+}
+
+.role-buttons button {
+  flex:1;
+  padding:5px 2px;
+  font-size:10px;
+  background:#101824;
+  border:1px solid var(--line);
+  border-radius:5px;
+  color:var(--muted);
+}
+
+.role-buttons button.active.main {
+  color:var(--gold);
+  border-color:var(--gold);
+}
+
+.role-buttons button.active.sub {
+  color:var(--blue);
+  border-color:var(--blue);
+}
+
+.role-buttons button.active.tank {
+  color:var(--green);
+  border-color:var(--green);
+}
+
+.recommend-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-top:9px;
+}
+
+.recommend-box {
+  background:#111925;
+  padding:7px;
+  border-radius:6px;
+}
+
+.recommend-title {
+  color:var(--muted);
+  font-size:9px;
+  margin-bottom:5px;
+}
+
+.recommend-items {
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+}
+
+.recommend-slot {
+  width:25px;
+  height:25px;
+  border:1px dashed #46546b;
+  border-radius:5px;
+  display:grid;
+  place-items:center;
+  color:#65738a;
+  overflow:hidden;
+  position:relative;
+  font-size:14px;
+}
+
+.recommend-slot img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.recommend-slot button {
+  position:absolute;
+  inset:0;
+  border:0;
+  background:transparent;
+  color:transparent;
+}
+
+.recommend-slot:hover button {
+  background:#0009;
+  color:white;
+}
+
+.legend {
+  border-top:1px solid var(--line);
+  margin-top:15px;
+  padding-top:12px;
+  display:flex;
+  gap:12px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.dot {
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  margin-right:4px;
+}
+
+.dot.gold { background:var(--gold); }
+.dot.blue { background:var(--blue); }
+.dot.green { background:var(--green); }
+
+.empty {
+  color:#68778d;
+  text-align:center;
+  font-size:11px;
+  padding:20px 5px;
+}
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#26364b;
+  border:1px solid #526681;
+  border-radius:7px;
+  padding:9px 15px;
+  font-size:12px;
+  display:none;
+  z-index:100;
+}
+
+/* 小屏幕时允许横向查看，不压缩棋盘 */
+@media(max-width:1100px) {
+  .layout {
+    grid-template-columns:280px minmax(400px,1fr) 280px;
+    overflow-x:auto;
+  }
+}
+
+@media(max-width:800px) {
+  .layout {
+    grid-template-columns:240px minmax(400px,1fr) 260px;
+  }
+
+  .board-cell {
+    width:clamp(34px,6vw,52px);
+  }
+
+  .board-cell .hex {
+    height:clamp(40px,7vw,60px);
+  }
+
+  .board-row { gap:4px; }
+  .board-row.offset { transform:translateX(16px); }
+}
+
+/* ==========================================
+   ETO6 布局修正 V2
+   解决棋盘下方空白过大、Flex 区域位置过低
+========================================== */
+
+/* 中间工作区不要跟随右侧装备面板被拉伸 */
+.layout {
+    align-items: start !important;
+}
+
+.workspace {
+    align-self: start !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    gap: 8px !important;
+}
+
+/* 棋盘面板：减少上下空白 */
+.workspace > .panel:first-child {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px !important;
+    margin: 0 !important;
+}
+
+/* 棋盘、羁绊、海克斯三栏 */
+.board-zone {
+    height: auto !important;
+    min-height: 0 !important;
+    align-items: start !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 棋盘本体 */
+#board.board {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 3px 2px !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    justify-content: flex-start !important;
+}
+
+/* 棋盘本体：保留原来的布局设置 */
+#board.board {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 3px 2px !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+}
+
+/* 棋盘行和棋子允许装备格溢出显示 */
+#board .board-row {
+    overflow: visible !important;
+}
+
+#board .hex {
+    overflow: visible !important;
+}
+
+#board .hex.has-items {
+    z-index: 20;
+}
+
+/* 棋子下方的三个装备格 */
+.board-unit-items {
+    position: absolute;
+    z-index: 100;
+    top: calc(100% - 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    width: max-content;
+    pointer-events: auto;
+}
+
+.board-unit-item {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 1px solid #78869b;
+    border-radius: 3px;
+    background: #111925;
+    overflow: hidden;
+    box-shadow: 0 2px 5px #000b;
+    cursor: pointer;
+}
+
+.board-unit-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.board-unit-item.empty-slot {
+    border: 1px dashed #718099;
+    background: #111925dd;
+    cursor: default;
+}
+
+.board-unit-item:hover {
+    border-color: var(--gold);
+}
+
+/* 棋盘六边形 */
+#board .hex {
+    width: 52px !important;
+    height: 60px !important;
+}
+
+/* 棋盘行间距 */
+#board .board-row {
+    gap: 5px !important;
+}
+
+/* 羁绊和海克斯区域：高度由自身内容决定 */
+.board-zone .synergy-panel,
+.board-zone .hex-panel {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start !important;
+    margin: 0 !important;
+    padding: 8px 6px !important;
+}
+
+/* Flex 面板紧跟棋盘面板 */
+.workspace > .panel:nth-child(2) {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px !important;
+}
+
+/* Flex 内容 */
+#flexGroups.flex-groups {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 5px 2px !important;
+    margin: 0 !important;
+    gap: 10px !important;
+    align-items: flex-start !important;
+}
+
+/* Flex 分组 */
+#flexGroups .flex-group {
+    padding: 8px !important;
+}
+
+#flexGroups .flex-head {
+    margin-bottom: 7px !important;
+}
+
+/* Flex 格子 */
+#flexGroups .flex-slot {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+/* 小屏幕恢复自适应 */
+@media (max-width: 800px) {
+    .layout {
+        align-items: stretch !important;
+    }
+
+    .workspace {
+        align-self: stretch !important;
+        width: 100% !important;
+    }
+
+    #board .hex {
+        width: clamp(34px, 6vw, 52px) !important;
+        height: clamp(40px, 7vw, 60px) !important;
+    }
+}
+
+
+/* =====================================
+   ETO6 布局调节 V3
+===================================== */
+
+:root {
+    --tuner-hex: 68px;
+    --tuner-hex-h: 78px;
+    --tuner-side: 140px;
+    --tuner-board-gap: 12px;
+    --tuner-flex: 65px;
+}
+
+/* 布局调节浮层 */
+.tuner-panel {
+    position: fixed;
+    top: 76px;
+    right: 18px;
+    z-index: 9999;
+    width: 270px;
+    padding: 15px;
+    background: #141a26;
+    border: 1px solid #526078;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px #000b;
+    font-size: 12px;
+}
+
+.tuner-panel[hidden] {
+    display: none !important;
+}
+
+.tuner-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.tuner-title button {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.tuner-panel label {
+    display: block;
+    margin: 14px 0;
+    color: #dce5f4;
+}
+
+.tuner-panel output {
+    float: right;
+    color: var(--gold);
+}
+
+.tuner-panel input[type="range"] {
+    display: block;
+    width: 100%;
+    margin-top: 9px;
+    padding: 0;
+    accent-color: var(--gold);
+}
+
+.tuner-reset {
+    width: 100%;
+    padding: 8px;
+    background: #26364b;
+    border: 1px solid #526078;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+/* 中间区域不跟随右侧装备面板拉伸 */
+.layout {
+    align-items: start !important;
+}
+
+.workspace {
+    align-self: start !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    gap: 8px !important;
+}
+
+/* 棋盘、羁绊、海克斯三栏 */
+.board-zone {
+    grid-template-columns:
+        var(--tuner-side)
+        minmax(0, 1fr)
+        var(--tuner-side) !important;
+    gap: 8px !important;
+    align-items: center !important;
+    min-width: 0 !important;
+}
+
+/* 棋盘 */
+#board.board {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 3px 0 !important;
+    gap: var(--tuner-board-gap) !important;
+    justify-content: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+}
+
+#board .board-row {
+    gap: var(--tuner-board-gap) !important;
+}
+
+#board .hex {
+    width: var(--tuner-hex) !important;
+    height: var(--tuner-hex-h) !important;
+    flex-shrink: 0 !important;
+}
+
+/* 羁绊和海克斯 */
+.synergy-panel,
+.hex-panel {
+    align-self: center !important;
+    min-width: 0 !important;
+    height: auto !important;
+}
+
+/* 羁绊测试列表 */
+.synergy-test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.synergy-test-item {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 5px;
+    border: 1px solid #35445b;
+    border-radius: 6px;
+    background: #1a2637;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.synergy-test-icon {
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 5px;
+    color: var(--gold);
+    background: #35445b;
+}
+
+.synergy-test-item b {
+    color: var(--gold);
+    font-size: 10px;
+}
+
+/* 海克斯测试卡片 */
+.hex-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.hex-choice {
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    border: 1px dashed #687994;
+    background: #1a2637;
+    color: #dce5f4;
+    font-size: 11px;
+}
+
+.hex-test-icon {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+/* Flex 区域增加约 100px 高度 */
+.workspace > .panel:nth-child(2) {
+    min-height: 260px !important;
+    height: auto !important;
+    padding: 12px !important;
+    overflow: visible !important;
+}
+
+/* Flex 只横向滚动 */
+#flexGroups.flex-groups {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    min-height: 170px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: flex-start !important;
+    padding: 10px 4px !important;
+    gap: 12px !important;
+}
+
+#flexGroups .flex-group {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 10px !important;
+}
+
+#flexGroups .flex-slots {
+    flex-wrap: nowrap !important;
+    gap: 7px !important;
+}
+
+#flexGroups .flex-slot {
+    width: var(--tuner-flex) !important;
+    height: var(--tuner-flex) !important;
+    flex: 0 0 var(--tuner-flex) !important;
+}
+
+/* 小屏幕适配 */
+@media(max-width: 800px) {
+    .layout {
+        align-items: stretch !important;
+    }
+
+    .workspace {
+        width: 100% !important;
+    }
+
+    .board-zone {
+        grid-template-columns:
+            minmax(70px, 1fr)
+            minmax(0, 5fr)
+            minmax(70px, 1fr) !important;
+    }
+
+    #board .hex {
+        width: clamp(34px, 6vw, 52px) !important;
+        height: clamp(40px, 7vw, 60px) !important;
+    }
+
+    .tuner-panel {
+        top: 65px;
+        right: 8px;
+        width: 250px;
+    }
+}
+
+/* 棋子悬浮装备栏 */
+.hex.has-items {
+    z-index: 20;
+}
+
+/* =====================================
+   ETO6 棋盘格修正
+   装备格放在六边形外部，避免 clip-path 裁切
+===================================== */
+
+
+
+#board .board-unit-item {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    border: 1px solid #78869b;
+    border-radius: 3px;
+    background: #111925;
+    overflow: hidden;
+    box-shadow: 0 2px 5px #000b;
+    cursor: pointer;
+    padding: 0;
+}
+
+#board .board-unit-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: none !important;
+}
+
+#board .board-unit-item.empty-slot {
+    border: 1px dashed #718099;
+    background: #111925dd;
+    cursor: default;
+}
+
+#board .board-unit-item:hover {
+    border-color: var(--gold);
+}
+
+/* 棋盘行不裁切内容 */
+#board .board-row {
+    overflow: visible !important;
+    align-items: flex-start;
+}
+
+/* 棋盘格悬停 */
+#board .board-cell .hex.drag-over {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+/* 双击后的定位选择菜单 */
+.role-picker {
+    position: fixed;
+    z-index: 100000;
+    display: flex;
+    gap: 5px;
+    padding: 7px;
+    background: #141a26;
+    border: 1px solid #526078;
+    border-radius: 9px;
+    box-shadow: 0 6px 25px #000c;
+}
+
+.role-picker button {
+    min-width: 55px;
+    padding: 8px 9px;
+    border: 1px solid #39465b;
+    border-radius: 6px;
+    background: #202b3d;
+    color: #e8edf7;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.role-picker button:hover {
+    border-color: var(--gold);
+}
+
+.role-picker .pick-main {
+    color: var(--gold);
+}
+
+.role-picker .pick-sub {
+    color: var(--blue);
+}
+
+.role-picker .pick-tank {
+    color: var(--green);
+}
+
+.role-picker .pick-clear {
+    color: #aab4c5;
+}
+
+
+
+/* 统一棋盘格与下方 3 个装备槽的位置 */
+#board .board-row {
+  overflow: visible !important;
+  align-items: flex-start !important;
+}
+
+#board .board-cell {
+  position: relative !important;
+  width: var(--tuner-hex, 68px) !important;
+  height: auto !important;
+  flex: 0 0 var(--tuner-hex, 68px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 3px !important;
+  overflow: visible !important;
+}
+
+#board .board-cell > .hex {
+  position: relative !important;
+  width: 100% !important;
+  height: var(--tuner-hex-h, 78px) !important;
+  flex: 0 0 var(--tuner-hex-h, 78px) !important;
+  overflow: visible !important;
+}
+
+#board .board-unit-items {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 18px;
+  min-height: 18px;
+  margin-top: 1px;
+  pointer-events: auto;
+}
+
+#board .board-unit-item {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 1px solid #78869b;
+  border-radius: 3px;
+  background: #111925;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+
+#board .board-unit-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: none !important;
+}
+
+#board .board-unit-item.empty-slot {
+  border: 1px dashed #718099;
+  background: #111925dd;
+  cursor: default;
+}
+
+
+
+/* 第二排、第四排向右偏移一点 */
+#board .board-row.offset {
+  transform: translateX(48px) !important;
+}
+
+
+/* 定位小图标：图标中心点压在六边形右边线上 */
+#board .board-cell .role-icon-small {
+  position: absolute !important;
+  z-index: 40;
+  top: calc(var(--tuner-hex-h, 78px) / 2) !important;
+  right: 0 !important;
+  left: auto !important;
+  transform: translate(50%, -50%) !important;
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #000);
+}
+
+/* 棋盘棋子费用边框色 */
+#board .hex.cost-1 {
+  background: #cbd5e1 !important; /* 1费：银色 */
+}
+
+#board .hex.cost-2 {
+  background: #22c55e !important; /* 2费：绿色 */
+}
+
+#board .hex.cost-3 {
+  background: #3b82f6 !important; /* 3费：蓝色 */
+}
+
+#board .hex.cost-4 {
+  background: #f472b6 !important; /* 4费：粉色 */
+}
+
+#board .hex.cost-5 {
+  background: #eab308 !important; /* 5费：金色 */
+}
+
+#board .hex.cost-7 {
+  background: linear-gradient(135deg, #ff5f6d, #ffc371, #4ade80, #38bdf8, #a855f7) !important; /* 7费：彩色 */
+}
+
+
+/* 仅左侧棋子库与装备库独立滚动，其余区域保持固定 */
+.layout {
+  height: calc(100vh - 68px) !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+}
+
+.library-panel {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* 让棋子网格和装备网格完整展开，由外层 .library-panel 统一向下滚动 */
+.library-panel .library-grid {
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+
+
+/* 三联筛选：1.费用 2.种族 3.职业 同行 */
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.filter-row select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 6px;
+  font-size: 12px;
+}
+
+/* 棋子库与装备库：每行固定 45px 高，正好显示 5 行，超出上下滚动 */
+.library-panel #championLibrary.library-grid,
+.library-panel #itemLibrary.library-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-rows: 45px !important;
+  gap: 5px !important;
+  padding: 2px !important;
+  height: 249px !important;      /* 5行*45px + 4个间距*5px + 上下padding 4px */
+  max-height: 249px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  align-content: start !important;
+  scrollbar-width: thin;
+}
+
+/* 强制每个格子保持 45px 正方形，不被压缩 */
+.library-panel #championLibrary .tile,
+.library-panel #itemLibrary .tile {
+  aspect-ratio: auto !important;
+  height: 45px !important;
+  min-height: 45px !important;
+  max-height: 45px !important;
+}
+
+
+/* 实时羁绊详情样式 */
+.synergy-test-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.synergy-test-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 1px solid #2b384d;
+  border-radius: 6px;
+  background: #131c29;
+  color: #7d8ba1;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.synergy-test-item span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 已激活至少 1 档羁绊 */
+.synergy-test-item.active {
+  border-color: var(--gold);
+  background: #1d2738;
+  color: #f1f5fb;
+}
+
+.synergy-test-item.active .synergy-test-icon {
+  background: var(--gold);
+  color: #17130b;
+  font-weight: bold;
+}
+
+.synergy-test-item.active b {
+  color: var(--gold);
+}
+
+/* 专属单人羁绊（1人即激活） */
+.synergy-test-item.unique.active {
+  border-color: #f472b6;
+}
+
+.synergy-test-item.unique.active .synergy-test-icon {
+  background: #f472b6;
+  color: #1a0d14;
+}
+
+.synergy-test-item.unique.active b {
+  color: #f472b6;
+}
+
+
+
+.synergy-test-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #2b384d;
+  color: var(--gold);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.synergy-test-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.card-flex-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #08121e;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  vertical-align: middle;
+}
+
+.role-buttons button.flex.active,
+.role-picker .pick-flex.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+
+.card-source-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.card-source-tag.from-board {
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.card-source-tag.from-flex {
+  background: rgba(129, 140, 248, 0.22);
+  color: #c7d2fe;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+}

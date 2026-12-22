@@ -1,0 +1,285 @@
+/* ===== ETO6 board.css : 棋盘 / 六边形 / Flex / 装备槽 ===== */
+
+/* 棋盘 */
+.board {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:18px 2px;
+  min-width:0;
+  overflow-x:auto;
+}
+
+.board-row {
+  display:flex;
+  gap:7px;
+}
+
+.board-row.offset {
+  transform:translateX(24px);
+}
+
+/* 一个棋盘格：棋子 + 装备格 */
+.board-cell {
+  width:clamp(43px,5.8vw,68px);
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+}
+
+.hex {
+  width:100%;
+  height:clamp(50px,6.7vw,78px);
+  flex-shrink:0;
+  background:#28364b;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  display:grid;
+  place-items:center;
+  position:relative;
+  cursor:pointer;
+}
+
+.hex::before {
+  content:"";
+  position:absolute;
+  inset:2px;
+  background:#131c2a;
+  clip-path:inherit;
+}
+
+.hex img:not(.role-icon-small) {
+  position:relative;
+  z-index:1;
+  width:85%;
+  height:85%;
+  object-fit:cover;
+  clip-path:inherit;
+}
+
+.hex .plus {
+  position:relative;
+  z-index:1;
+  color:#52647e;
+  font-size:22px;
+}
+
+.hex .unit-name { display:none; }
+
+.hex.role-main { background:var(--gold); }
+.hex.role-sub { background:var(--blue); }
+.hex.role-tank { background:var(--green); }
+
+.hex .role-icon-small {
+  position:absolute;
+  z-index:3;
+  top:50%;
+  right:3px;
+  transform:translateY(-50%);
+  width:19px;
+  height:19px;
+  object-fit:contain;
+  filter:drop-shadow(0 1px 2px #000);
+}
+
+.drag-over {
+  outline:2px solid var(--purple);
+  outline-offset:2px;
+}
+
+/* 棋子下方三个装备槽 */
+.board-item-slots {
+  display:flex;
+  justify-content:center;
+  gap:2px;
+  width:100%;
+  height:15px;
+}
+
+.board-item-slot {
+  width:14px;
+  height:14px;
+  flex:0 0 14px;
+  border:1px dashed #65748b;
+  border-radius:3px;
+  background:#111925;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  color:#65748b;
+  font-size:10px;
+}
+
+.board-item-slot img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.board-item-slot.drag-over {
+  border:1px solid var(--gold);
+  background:#3b3425;
+}
+
+/* Flex */
+.flex-groups {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:8px 2px;
+}
+
+.flex-group {
+  flex-shrink:0;
+  background:#101824;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:9px;
+}
+
+.flex-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--gold);
+  font-size:12px;
+  margin-bottom:8px;
+  gap:12px;
+}
+
+.flex-delete {
+  border:1px solid #75454b;
+  border-radius:5px;
+  background:#39232a;
+  color:#ff9b9b;
+  padding:3px 7px;
+  font-size:10px;
+  cursor:pointer;
+}
+
+.flex-delete:hover { background:#5a2b34; }
+
+.flex-slots {
+  display:flex;
+  gap:6px;
+}
+
+.flex-slot {
+  width:43px;
+  height:48px;
+  border:1px dashed #526078;
+  border-radius:6px;
+  background:#1a2637;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.flex-slot img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.add-slot {
+  width:100%;
+  margin-top:8px;
+  background:#202b3d;
+  border:1px solid var(--line);
+  border-radius:5px;
+  color:var(--muted);
+  padding:5px;
+  font-size:10px;
+}
+
+
+/* 追加到 css/board.css */
+.board-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.board-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lineup-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.lineup-name-input {
+  width: 180px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 13px;
+}
+.hex.is-flex-unit {
+  outline: 2px dashed #38bdf8;
+  outline-offset: 2px;
+}
+.flex-badge-small {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 6;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #08121e;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  pointer-events: none;
+}
+.flex-head-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+.flex-apply {
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 5px;
+  border: 1px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  cursor: pointer;
+}
+.flex-apply.active {
+  background: #0284c7;
+  color: #fff;
+}
+
+/* 追加到 css/components.css */
+.synergy-test-item {
+  min-height: 46px;
+  padding: 8px 10px;
+  align-items: center;
+}
+.card-flex-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #08121e;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+}
+.role-buttons button.flex.active,
+.role-picker .pick-flex.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
