@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempDrop - 临时图片与视频快传</title>
+    <!-- 加载 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 加载 Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* 拖拽区域激活态动画 */
+        .drop-active {
+            border-color: #4f46e5 !important;
+            background-color: #eef2ff !important;
+            transform: scale(1.01);
+        }
+        /* 卡片悬浮微动效 */
+        .media-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .media-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1);
+        }
+        /* Toast 动画 */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-12px); }
+        }
+        .toast-enter {
+            animation: slideIn 0.25s ease forwards;
+        }
+        .toast-exit {
+            animation: fadeOut 0.25s ease forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- 顶部安全提示栏 -->
+    <div class="bg-amber-50 border-b border-amber-200 px-4 py-2.5">
+        <div class="max-w-6xl mx-auto flex items-center justify-center gap-2 text-amber-800 text-xs sm:text-sm font-medium text-center">
+            <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+            </svg>
+            <span>公共临时空间，请勿上传敏感或隐私文件</span>
+        </div>
+    </div>
+
+    <!-- 导航头部 -->
+    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 backdrop-blur-md bg-white/90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-sm shadow-indigo-200">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 tracking-tight leading-none">TempDrop</h1>
+                    <p class="text-xs text-slate-500 mt-0.5 hidden sm:block">临时图片与视频快传 · 跨设备实时共享</p>
+                </div>
+            </div>
+
+            <!-- 连接状态指示 -->
+            <div id="connection-status" class="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-slate-100 text-slate-600">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>正在连接...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- 上传区域 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+            <div id="drop-zone"
+                 class="relative border-2 border-dashed border-slate-300 rounded-xl p-6 sm:p-10 text-center cursor-pointer transition-all duration-200 hover:border-indigo-400 hover:bg-indigo-50/30">
+                <input id="file-input" type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime"
+                       class="hidden">
+
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                    </svg>
+                </div>
+
+                <h2 class="text-base sm:text-lg font-semibold text-slate-800">
+                    点击选择文件，或将图片/视频拖拽到此处
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2">
+                    支持 JPG、PNG、GIF、WebP 图片及 MP4、WebM、MOV 视频（单文件最大 10MB，支持多选）
+                </p>
+
+                <button type="button" id="select-btn"
+                        class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-medium shadow-sm shadow-indigo-200 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.98] transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                    </svg>
+                    选择文件上传
+                </button>
+            </div>
+
+            <!-- 上传队列与进度条 -->
+            <div id="upload-queue" class="mt-5 space-y-3 hidden"></div>
+        </section>
+
+        <!-- 筛选与工具栏 -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <!-- 分类标签 -->
+            <div class="inline-flex p-1 bg-slate-200/70 rounded-xl self-start">
+                <button data-filter="all" class="filter-tab px-4 py-2 rounded-lg text-sm font-medium transition bg-white text-slate-900 shadow-sm">
+                    全部 <span id="count-all" class="ml-1 text-xs text-slate-400">0</span>
+                </button>
+                <button data-filter="image" class="filter-tab px-4 py-2 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">
+                    图片 <span id="count-image" class="ml-1 text-xs text-slate-400">0</span>
+                </button>
+                <button data-filter="video" class="filter-tab px-4 py-2 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">
+                    视频 <span id="count-video" class="ml-1 text-xs text-slate-400">0</span>
+                </button>
+            </div>
+
+            <!-- 刷新按钮 -->
+            <button id="refresh-btn" type="button"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] transition shadow-sm self-start sm:self-auto">
+                <svg id="refresh-icon" class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                </svg>
+                <span>刷新列表</span>
+            </button>
+        </section>
+
+        <!-- 媒体网格列表 -->
+        <section>
+            <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- 卡片由 JS 动态渲染 -->
+            </div>
+
+            <!-- 空状态提示 -->
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200/80 py-16 px-4 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                    </svg>
+                </div>
+                <h3 id="empty-title" class="text-base font-semibold text-slate-800">暂无共享文件</h3>
+                <p id="empty-desc" class="text-sm text-slate-500 mt-1">上传第一张图片或视频，即可在其他设备实时查看并下载</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-12">
+        TempDrop · 临时文件快传工具 · 请勿存储重要或隐私内容
+    </footer>
+
+    <!-- 预览灯箱模态框 -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <!-- 模态框头部 -->
+            <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200">
+                <div class="min-w-0">
+                    <h3 id="preview-filename" class="text-sm font-semibold text-slate-900 truncate">文件预览</h3>
+                    <p id="preview-meta" class="text-xs text-slate-500"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="preview-download-btn" type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                        </svg>
+                        下载原文件
+                    </button>
+                    <button id="preview-close-btn" type="button"
+                            class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" title="关闭预览">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- 媒体展示区域 -->
+            <div id="preview-content" class="flex-1 bg-slate-950 flex items-center justify-center p-4 overflow-auto min-h-[280px]">
+                <!-- 动态插入 img 或 video -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认模态框（替代 confirm()） -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">确认删除此文件？</h3>
+            <p class="text-sm text-slate-500 mt-1.5">
+                删除后所有设备将无法再访问和下载 <span id="delete-filename" class="font-medium text-slate-700 break-all"></span>。
+            </p>
+            <div class="flex items-center justify-end gap-2.5 mt-6">
+                <button id="delete-cancel-btn" type="button"
+                        class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+                    取消
+                </button>
+                <button id="delete-confirm-btn" type="button"
+                        class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700 transition">
+                    确认删除
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 通知容器 -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2.5 w-[calc(100%-2rem)] max-w-sm pointer-events-none"></div>
+
+    <!-- Firebase 与核心业务逻辑 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            addDoc,
+            deleteDoc,
+            getDocs,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 常量配置
+        const MAX_FILE_SIZE = 10 * 1024 * 1024; // 单文件最大 10MB
+        const CHUNK_SIZE = 450000; // Base64 分片大小（远低于 Firestore 1MB 文档限制）
+        const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        const ALLOWED_VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/quicktime'];
+        const ALLOWED_TYPES = [...ALLOWED_IMAGE_TYPES, ...ALLOWED_VIDEO_TYPES];
+
+        // 全局状态
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let allFiles = [];
+        let currentFilter = 'all';
+        let unsubscribeFiles = null;
+        const dataUrlCache = new Map(); // 内存缓存：fileId -> DataURL
+        let pendingDeleteFile = null;
+        let currentPreviewFile = null;
+
+        // DOM 元素引用
+        const connectionStatusEl = document.getElementById('connection-status');
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const selectBtn = document.getElementById('select-btn');
+        const uploadQueueEl = document.getElementById('upload-queue');
+        const mediaGrid = document.getElementById('media-grid');
+        const emptyState = document.getElementById('empty-state');
+        const emptyTitle = document.getElementById('empty-title');
+        const emptyDesc = document.getElementById('empty-desc');
+        const refreshBtn = document.getElementById('refresh-btn');
+        const refreshIcon = document.getElementById('refresh-icon');
+        const countAllEl = document.getElementById('count-all');
+        const countImageEl = document.getElementById('count-image');
+        const countVideoEl = document.getElementById('count-video');
+
+        // 预览弹窗元素
+        const previewModal = document.getElementById('preview-modal');
+        const previewFilename = document.getElementById('preview-filename');
+        const previewMeta = document.getElementById('preview-meta');
+        const previewContent = document.getElementById('preview-content');
+        const previewCloseBtn = document.getElementById('preview-close-btn');
+        const previewDownloadBtn = document.getElementById('preview-download-btn');
+
+        // 删除弹窗元素
+        const deleteModal = document.getElementById('delete-modal');
+        const deleteFilenameEl = document.getElementById('delete-filename');
+        const deleteCancelBtn = document.getElementById('delete-cancel-btn');
+        const deleteConfirmBtn = document.getElementById('delete-confirm-btn');
+
+        // 工具函数：显示 Toast 通知
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 toast-enter ${styles[type] || styles.info}`;
+            toast.innerHTML = `<span class="flex-1 break-words">${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        // 工具函数：转义 HTML 防止 XSS
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        // 工具函数：格式化文件大小
+        function formatBytes(bytes) {
+            if (!bytes || bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return (bytes / Math.pow(k, i)).toFixed(i > 1 ? 2 : 1) + ' ' + sizes[i];
+        }
+
+        // 工具函数：格式化时间
+        function formatTime(timestamp) {
+            if (!timestamp) return '刚刚';
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffSec = Math.floor((now - date) / 1000);
+            if (diffSec < 60) return '刚刚';
+            if (diffSec < 3600) return `${Math.floor(diffSec / 60)} 分钟前`;
+            if (diffSec < 86400 && date.getDate() === now.getDate()) {
+                return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            }
+            return date.toLocaleString('zh-CN', {
+                month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        // 工具函数：读取文件为 DataURL
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('读取文件失败'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 更新连接状态 UI
+        function setConnectionStatus(state, text) {
+            const dotClass = state === 'online'
+                ? 'bg-emerald-500'
+                : state === 'error'
+                    ? 'bg-rose-500'
+                    : 'bg-amber-400 animate-pulse';
+            const bgClass = state === 'online'
+                ? 'bg-emerald-50 text-emerald-700'
+                : state === 'error'
+                    ? 'bg-rose-50 text-rose-700'
+                    : 'bg-slate-100 text-slate-600';
+            connectionStatusEl.className = `flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full ${bgClass}`;
+            connectionStatusEl.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${escapeHtml(text)}</span>`;
+        }
+
+        // Firestore 集合引用辅助函数（严格遵守路径规范）
+        function getFilesCollection() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'tempdrop_files');
+        }
+        function getChunksCollection() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'tempdrop_chunks');
+        }
+
+        // 初始化 Firebase 并完成匿名/令牌认证
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    throw new Error('缺少 Firebase 配置');
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // RULE 3: 先执行登录认证，再监听 Firestore
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                setConnectionStatus('online', '已实时同步');
+                subscribeToFiles();
+            } catch (err) {
+                console.error('Firebase 初始化失败:', err);
+                setConnectionStatus('error', '连接失败');
+                showToast('云端服务连接失败，请稍后刷新页面重试', 'error');
+            }
+        }
+
+        // 实时监听文件列表（RULE 2: 不使用复合查询，全部在内存中排序筛选）
+        function subscribeToFiles() {
+            if (!currentUser) return;
+            if (unsubscribeFiles) unsubscribeFiles();
+
+            unsubscribeFiles = onSnapshot(
+                getFilesCollection(),
+                (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((d) => {
+                        list.push({ id: d.id, ...d.data() });
+                    });
+                    // 按上传时间倒序排列
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    allFiles = list;
+                    renderMediaList();
+                },
+                (error) => {
+                    console.error('监听文件列表出错:', error);
+                    showToast('同步文件列表失败: ' + error.message, 'error');
+                }
+            );
+        }
+
+        // 手动刷新列表
+        async function manualRefresh() {
+            if (!currentUser) return;
+            refreshIcon.classList.add('animate-spin');
+            try {
+                const snapshot = await getDocs(getFilesCollection());
+                const list = [];
+                snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                allFiles = list;
+                renderMediaList();
+                showToast('列表已刷新', 'success');
+            } catch (err) {
+                console.error('刷新失败:', err);
+                showToast('刷新失败，请检查网络', 'error');
+            } finally {
+                setTimeout(() => refreshIcon.classList.remove('animate-spin'), 400);
+            }
+        }
+
+        // 拉取并拼接某个文件的完整 DataURL（带内存缓存）
+        async function fetchFileDataUrl(file) {
+            if (dataUrlCache.has(file.id)) {
+                return dataUrlCache.get(file.id);
+            }
+            if (!currentUser) return null;
+
+            const snapshot = await getDocs(getChunksCollection());
+            const chunks = [];
+            snapshot.forEach((d) => {
+                const data = d.data();
+                if (data.fileId === file.id) {
+                    chunks.push(data);
+                }
+            });
+            chunks.sort((a, b) => a.index - b.index);
+            const fullDataUrl = chunks.map(c => c.data).join('');
+            if (fullDataUrl) {
+                dataUrlCache.set(file.id, fullDataUrl);
+            }
+            return fullDataUrl;
+        }
+
+        // 处理上传队列 UI 项
+        function createQueueItem(file) {
+            uploadQueueEl.classList.remove('hidden');
+            const itemId = 'q-' + Math.random().toString(36).slice(2, 9);
+            const el = document.createElement('div');
+            el.id = itemId;
+            el.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col gap-2';
+            el.innerHTML = `
+                <div class="flex items-center justify-between gap-3 text-sm">
+                    <span class="font-medium text-slate-800 truncate">${escapeHtml(file.name)}</span>
+                    <span class="status-text text-xs font-medium text-indigo-600 shrink-0">准备中...</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="progress-bar h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-200" style="width: 5%"></div>
+                </div>
+            `;
+            uploadQueueEl.appendChild(el);
+            return {
+                el,
+                setProgress(pct, text) {
+                    const bar = el.querySelector('.progress-bar');
+                    const status = el.querySelector('.status-text');
+                    if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+                    if (status && text) status.textContent = text;
+                },
+                setDone(success, text) {
+                    const bar = el.querySelector('.progress-bar');
+                    const status = el.querySelector('.status-text');
+                    if (bar) {
+                        bar.style.width = '100%';
+                        bar.className = `h-full rounded-full transition-all duration-200 ${success ? 'bg-emerald-500' : 'bg-rose-500'}`;
+                    }
+                    if (status) {
+                        status.textContent = text;
+                        status.className = `status-text text-xs font-medium shrink-0 ${success ? 'text-emerald-600' : 'text-rose-600'}`;
+                    }
+                    setTimeout(() => {
+                        el.remove();
+                        if (!uploadQueueEl.children.length) {
+                            uploadQueueEl.classList.add('hidden');
+                        }
+                    }, 2600);
+                }
+            };
+        }
+
+        // 处理文件上传
+        async function handleFiles(fileList) {
+            if (!currentUser) {
+                showToast('尚未连接至云端服务，请稍候', 'warning');
+                return;
+            }
+            const files = Array.from(fileList || []);
+            if (!files.length) return;
+
+            for (const file of files) {
+                // 格式校验
+                const isImage = ALLOWED_IMAGE_TYPES.includes(file.type);
+                const isVideo = ALLOWED_VIDEO_TYPES.includes(file.type);
+                if (!isImage && !isVideo) {
+                    showToast(`不支持的文件格式：${file.name}`, 'warning');
+                    continue;
+                }
+                // 大小校验
+                if (file.size > MAX_FILE_SIZE) {
+                    showToast(`文件过大（最大支持 10MB）：${file.name}`, 'warning');
+                    continue;
+                }
+
+                const ui = createQueueItem(file);
+                try {
+                    const isLarge = file.size > 2 * 1024 * 1024;
+                    ui.setProgress(10, isLarge ? '正在处理较大文件，请稍候...' : '正在读取文件...');
+
+                    const dataUrl = await readFileAsDataURL(file);
+                    const totalChunks = Math.ceil(dataUrl.length / CHUNK_SIZE);
+                    const fileId = doc(getFilesCollection()).id;
+
+                    // 分片写入 Firestore
+                    for (let i = 0; i < totalChunks; i++) {
+                        const chunkData = dataUrl.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+                        await addDoc(getChunksCollection(), {
+                            fileId,
+                            index: i,
+                            data: chunkData
+                        });
+                        const pct = 15 + Math.round(((i + 1) / totalChunks) * 75);
+                        ui.setProgress(pct, `正在上传 ${i + 1}/${totalChunks} (${pct}%)`);
+                    }
+
+                    // 写入文件元数据
+                    await setDoc(doc(getFilesCollection(), fileId), {
+                        name: file.name,
+                        mediaType: isImage ? 'image' : 'video',
+                        mimeType: file.type,
+                        size: file.size,
+                        chunkCount: totalChunks,
+                        createdAt: Date.now(),
+                        uploadedBy: currentUser.uid
+                    });
+
+                    // 本地直接缓存，免二次拉取
+                    dataUrlCache.set(fileId, dataUrl);
+                    ui.setDone(true, '上传成功');
+                    showToast(`已上传：${file.name}`, 'success');
+                } catch (err) {
+                    console.error('上传失败:', err);
+                    ui.setDone(false, '上传失败');
+                    showToast(`上传失败：${file.name}`, 'error');
+                }
+            }
+            fileInput.value = '';
+        }
+
+        // 渲染媒体卡片列表
+        function renderMediaList() {
+            const imgCount = allFiles.filter(f => f.mediaType === 'image').length;
+            const vidCount = allFiles.filter(f => f.mediaType === 'video').length;
+            countAllEl.textContent = allFiles.length;
+            countImageEl.textContent = imgCount;
+            countVideoEl.textContent = vidCount;
+
+            const filtered = allFiles.filter(f => {
+                if (currentFilter === 'all') return true;
+                return f.mediaType === currentFilter;
+            });
+
+            mediaGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                if (currentFilter === 'image') {
+                    emptyTitle.textContent = '暂无图片文件';
+                    emptyDesc.textContent = '上传 JPG、PNG、GIF 或 WebP 图片后将在此显示';
+                } else if (currentFilter === 'video') {
+                    emptyTitle.textContent = '暂无视频文件';
+                    emptyDesc.textContent = '上传 MP4、WebM 或 MOV 视频后将在此显示';
+                } else {
+                    emptyTitle.textContent = '暂无共享文件';
+                    emptyDesc.textContent = '上传第一张图片或视频，即可在其他设备实时查看并下载';
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(file => {
+                const card = document.createElement('div');
+                card.className = 'media-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col';
+
+                const isVideo = file.mediaType === 'video';
+                const badgeClass = isVideo
+                    ? 'bg-violet-600/90 text-white'
+                    : 'bg-indigo-600/90 text-white';
+
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group" data-action="preview">
+                        <div class="media-slot w-full h-full flex items-center justify-center text-slate-400">
+                            <svg class="w-6 h-6 animate-spin text-indigo-400" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                            </svg>
+                        </div>
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg text-[11px] font-medium backdrop-blur-sm ${badgeClass}">
+                            ${isVideo ? '视频' : '图片'}
+                        </span>
+                        <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition px-3 py-1.5 rounded-xl bg-white/90 text-slate-900 text-xs font-medium shadow">
+                                点击预览
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1 gap-3">
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-semibold text-slate-800 truncate" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</h3>
+                            <div class="flex items-center justify-between text-xs text-slate-500 mt-1">
+                                <span>${formatBytes(file.size)}</span>
+                                <span>${formatTime(file.createdAt)}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 mt-auto pt-2 border-t border-slate-100">
+                            <button type="button" data-action="download"
+                                    class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-medium transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                                </svg>
+                                下载
+                            </button>
+                            <button type="button" data-action="preview"
+                                    class="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-medium transition" title="预览">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                预览
+                            </button>
+                            <button type="button" data-action="delete"
+                                    class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="删除">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // 绑定卡片操作事件
+                card.querySelectorAll('[data-action="preview"]').forEach(el => {
+                    el.addEventListener('click', () => openPreview(file));
+                });
+                card.querySelector('[data-action="download"]').addEventListener('click', () => downloadFile(file));
+                card.querySelector('[data-action="delete"]').addEventListener('click', () => openDeleteModal(file));
+
+                mediaGrid.appendChild(card);
+
+                // 异步加载缩略图/视频预览
+                const slot = card.querySelector('.media-slot');
+                fetchFileDataUrl(file).then(dataUrl => {
+                    if (!dataUrl) {
+                        slot.innerHTML = `<span class="text-xs text-slate-400">加载失败</span>`;
+                        return;
+                    }
+                    if (isVideo) {
+                        slot.innerHTML = `<video src="${dataUrl}" class="w-full h-full object-cover" muted playsinline preload="metadata"></video>`;
+                    } else {
+                        slot.innerHTML = `<img src="${dataUrl}" alt="${escapeHtml(file.name)}" class="w-full h-full object-cover" loading="lazy">`;
+                    }
+                }).catch(() => {
+                    slot.innerHTML = `<span class="text-xs text-slate-400">加载失败</span>`;
+                });
+            });
+        }
+
+        // 下载原文件
+        async function downloadFile(file) {
+            try {
+                showToast('正在准备下载...', 'info');
+                const dataUrl = await fetchFileDataUrl(file);
+                if (!dataUrl) throw new Error('文件数据不存在');
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = file.name;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } catch (err) {
+                console.error('下载失败:', err);
+                showToast('下载失败，请稍后重试', 'error');
+            }
+        }
+
+        // 打开预览模态框
+        async function openPreview(file) {
+            currentPreviewFile = file;
+            previewFilename.textContent = file.name;
+            previewMeta.textContent = `${formatBytes(file.size)} · ${formatTime(file.createdAt)}`;
+            previewContent.innerHTML = `<div class="text-slate-300 text-sm">正在加载原文件...</div>`;
+            previewModal.classList.remove('hidden');
+            previewModal.classList.add('flex');
+
+            try {
+                const dataUrl = await fetchFileDataUrl(file);
+                if (!dataUrl) throw new Error('无法获取文件');
+                if (file.mediaType === 'video') {
+                    previewContent.innerHTML = `<video src="${dataUrl}" controls autoplay playsinline class="max-h-[70vh] max-w-full rounded-lg shadow-lg"></video>`;
+                } else {
+                    previewContent.innerHTML = `<img src="${dataUrl}" alt="${escapeHtml(file.name)}" class="max-h-[70vh] max-w-full object-contain rounded-lg shadow-lg">`;
+                }
+            } catch (err) {
+                previewContent.innerHTML = `<div class="text-rose-400 text-sm">加载预览失败</div>`;
+            }
+        }
+
+        function closePreview() {
+            previewModal.classList.add('hidden');
+            previewModal.classList.remove('flex');
+            previewContent.innerHTML = '';
+            currentPreviewFile = null;
+        }
+
+        // 删除确认模态框
+        function openDeleteModal(file) {
+            pendingDeleteFile = file;
+            deleteFilenameEl.textContent = file.name;
+            deleteModal.classList.remove('hidden');
+            deleteModal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            deleteModal.classList.add('hidden');
+            deleteModal.classList.remove('flex');
+            pendingDeleteFile = null;
+        }
+
+        async function confirmDelete() {
+            if (!pendingDeleteFile || !currentUser) return;
+            const file = pendingDeleteFile;
+            closeDeleteModal();
+
+            try {
+                // 先删除元数据
+                await deleteDoc(doc(getFilesCollection(), file.id));
+                // 清理对应的分片数据
+                const snapshot = await getDocs(getChunksCollection());
+                const deletePromises = [];
+                snapshot.forEach((d) => {
+                    if (d.data().fileId === file.id) {
+                        deletePromises.push(deleteDoc(d.ref));
+                    }
+                });
+                await Promise.all(deletePromises);
+                dataUrlCache.delete(file.id);
+                showToast(`已删除：${file.name}`, 'success');
+            } catch (err) {
+                console.error('删除失败:', err);
+                showToast('删除失败，请稍后重试', 'error');
+            }
+        }
+
+        // 绑定事件监听器
+        selectBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.click();
+        });
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        // 拖拽上传事件
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('drop-active');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('drop-active');
+            });
+        });
+        dropZone.addEventListener('drop', (e) => {
+            handleFiles(e.dataTransfer.files);
+        });
+
+        // 分类筛选标签切换
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-tab').forEach(b => {
+                    b.className = 'filter-tab px-4 py-2 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900';
+                });
+                btn.className = 'filter-tab px-4 py-2 rounded-lg text-sm font-medium transition bg-white text-slate-900 shadow-sm';
+                renderMediaList();
+            });
+        });
+
+        refreshBtn.addEventListener('click', manualRefresh);
+
+        // 预览与删除模态框按钮
+        previewCloseBtn.addEventListener('click', closePreview);
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) closePreview();
+        });
+        previewDownloadBtn.addEventListener('click', () => {
+            if (currentPreviewFile) downloadFile(currentPreviewFile);
+        });
+
+        deleteCancelBtn.addEventListener('click', closeDeleteModal);
+        deleteConfirmBtn.addEventListener('click', confirmDelete);
+        deleteModal.addEventListener('click', (e) => {
+            if (e.target === deleteModal) closeDeleteModal();
+        });
+
+        // 键盘 ESC 关闭模态框
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePreview();
+                closeDeleteModal();
+            }
+        });
+
+        // 启动应用
+        initFirebase();
+    </script>
+</body>
+</html>
