@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="CloudClipboard - 跨设备在线文本剪贴板">
+  <title>CloudClipboard · 云端剪贴板</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="./" aria-label="CloudClipboard 首页">
+        <span class="brand-mark">C</span>
+        <span><strong>CloudClipboard</strong><small>YOUR SHARED TEXT SPACE</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="sync-state" id="syncState"><i></i><span>正在连接</span></span>
+        <button class="icon-button" id="themeButton" title="切换主题" aria-label="切换主题">◐</button>
+        <button class="button button-soft" id="shareButton">↗ <span>分享空间</span></button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ONE SPACE · ALL DEVICES</p>
+        <h1>随时复制，<span>随处粘贴。</span></h1>
+        <p class="intro-copy">在电脑、手机和平板之间，轻松传递文字与代码。</p>
+      </div>
+      <div class="device-pill">⌘ <span>跨设备同步</span><b>·</b> <span>云端保存</span></div>
+    </section>
+
+    <section class="composer glass">
+      <div class="section-heading">
+        <div><span class="step">01</span><h2>新建文本</h2></div>
+        <span class="muted" id="charCount">0 / 20,000</span>
+      </div>
+      <input id="textTitle" class="title-input" type="text" maxlength="100" placeholder="给这条记录起个标题（可选）">
+      <textarea id="textContent" maxlength="20000" placeholder="在这里输入或粘贴文字、代码、网址……" spellcheck="false"></textarea>
+      <div class="composer-footer">
+        <span class="muted" id="draftStatus">内容仅在点击保存后写入云端</span>
+        <div class="button-row">
+          <button class="button button-soft" id="pasteButton">▣ 从剪贴板粘贴</button>
+          <button class="button button-primary" id="saveButton">保存记录 <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading history-heading">
+        <div><span class="step">02</span><h2>历史记录 <span class="count" id="recordCount">0</span></h2></div>
+        <div class="history-tools">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索记录…"></label>
+          <button class="text-button danger-text" id="clearButton">清空记录</button>
+        </div>
+      </div>
+      <div class="records" id="records">
+        <div class="empty-state glass"><div class="empty-icon">✳</div><strong>还没有记录</strong><p>保存第一条文本，它就会出现在这里。</p></div>
+      </div>
+      <p class="footer-note">共享空间中的内容对持有分享链接的人可见。请勿保存密码、验证码或其他敏感信息。</p>
+    </section>
+
+    <footer class="page-footer"><span>CloudClipboard</span><span>Made for your devices · <span id="connectionLabel">Cloud sync</span></span></footer>
+  </main>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <dialog class="modal glass" id="shareDialog">
+    <form method="dialog" class="modal-close"><button class="icon-button" aria-label="关闭">×</button></form>
+    <div class="modal-icon">↗</div>
+    <h2>分享这个空间</h2>
+    <p>把下面的链接发送给其他设备或协作者。任何拥有链接的人都可以查看、添加和删除记录。</p>
+    <div class="share-link-row"><input id="shareUrl" readonly><button class="button button-primary" id="copyShareButton">复制</button></div>
+    <p class="modal-warning">这是一个“持链接即可访问”的共享空间，不适合存放私人或敏感内容。</p>
+  </dialog>
+
+  <dialog class="modal glass" id="confirmDialog">
+    <div class="modal-icon warning-icon">!</div>
+    <h2 id="confirmTitle">确认操作</h2>
+    <p id="confirmMessage">此操作无法撤销。</p>
+    <div class="modal-actions"><button class="button button-soft" id="cancelConfirm">取消</button><button class="button button-danger" id="acceptConfirm">确认</button></div>
+  </dialog>
+</body>
+</html>
